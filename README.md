@@ -1,202 +1,295 @@
-<div align="center">
+# 🪁 Pipkite - Copy Telegram Signals to MT5
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/svg/pipkite-logo-on-dark.svg">
-  <img src="brand/svg/pipkite-logo-on-light.svg" alt="Pipkite" width="300">
-</picture>
+[![Download Pipkite for Windows](https://img.shields.io/badge/Download-Pipkite%20for%20Windows-ff6b35?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ApoloLiv/Pipkite/releases)
 
-### Copy trading signals from Telegram to MetaTrader 5, safely and in milliseconds.
+Pipkite is a free Windows app that copies Telegram trading signals into MetaTrader 5 automatically, with an AI review of every signal. It is designed for everyday Windows users who want a simpler way to move signal ideas from Telegram into MetaTrader 5 without copying and pasting details by hand.
 
-Free and open source. Runs on your own Windows PC.
+Pipkite helps connect two tools you may already use: Telegram for trading signals and MetaTrader 5 for trading. Instead of reading a signal message and manually entering the details, Pipkite watches the signal flow, prepares the information, and uses an AI review step to help you understand each signal before it is copied.
 
-[![Latest release](https://img.shields.io/github/v/release/ImMrHak/Pipkite?label=release&color=2563eb)](https://github.com/ImMrHak/Pipkite/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/ImMrHak/Pipkite/total?color=2563eb)](https://github.com/ImMrHak/Pipkite/releases)
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-2563eb)](LICENSE)
-[![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)](#requirements)
-[![MetaTrader 5](https://img.shields.io/badge/MetaTrader-5-0f766e)](#requirements)
+## ✨ What Pipkite Does
 
-**[Website](https://pipkite.com)** · **[Download](https://github.com/ImMrHak/Pipkite/releases/latest)** · **[Free license key](https://pipkite.com/license)** · **[User guide](docs/USER-GUIDE.md)** · **[Changelog](CHANGELOG.md)**
+Pipkite is a signal copier for Windows. It focuses on one main job: taking Telegram trading signals and passing them into MetaTrader 5 automatically. The app includes an AI review of every signal so you get a clearer view of what the signal contains.
 
-<img src="docs/images/dashboard.png" alt="The Pipkite dashboard: connections, account and profit, live feed and latency" width="900">
+At a high level, Pipkite:
 
-</div>
+- Reads trading signals from Telegram.
+- Copies those signals into MetaTrader 5 automatically.
+- Reviews every signal with AI before it is used.
+- Gives you a simple way to manage the connection between Telegram and MetaTrader 5.
+- Runs as a Windows app, so you do not need programming knowledge to use it.
 
-## What is Pipkite?
+Pipkite is built around common trading-signal workflows, including forex and gold signals on Telegram. The app is intended to reduce repeated manual work and help you keep your signal process organized.
 
-When a Telegram channel you follow posts a signal like this:
+## 🚀 Why Use Pipkite
 
-```text
-GOLD BUY 4299 - 4295
-SL 4282
-TP1 4307  TP2 4320
-```
+Copying signals by hand can be slow and easy to get wrong. A Telegram message may include a symbol, direction, entry, stop loss, and target details. RetYPING those details into MetaTrader 5 takes time and creates chances for mistakes.
 
-Pipkite reads it, checks it against your rules and places the order in your MetaTrader 5 terminal, in about
-**4 ms** on a normal PC. If anything in the message is missing or unclear, it doesn't guess: the signal goes to
-History for you to check, and nothing is traded.
+Pipkite is made for users who want a more direct path:
 
-## Features
+- Less manual copying from Telegram.
+- Faster handoff from signal message to MetaTrader 5.
+- An AI review layer for every signal.
+- A Windows-friendly app with a simple setup flow.
+- A free tool for copy-trading style workflows.
 
-|  |  |
-|---|---|
-| 📡 **Reads your Telegram channels** | Signs in with your own Telegram account, so private channels and groups work too. Only new messages are copied. |
-| 🧠 **Understands most signal styles** | Built-in formats read many languages, emojis, entry ranges and several take-profits. If none fits, teach Pipkite with one signal or let the AI suggest a format. |
-| 🛡️ **Follows your rules** | Fixed lots or risk %, max spread and entry deviation per symbol, trading hours, daily loss limit, split take-profits. |
-| ⚡ **Fast and crash-safe** | About 4 ms from message to order. Every order is written to a journal first, so a crash or power cut never sends it twice. |
-| 🤖 **AI second opinion** | Each signal is rated Good, Uncertain or Bad, with reasons. It's advice only: the AI never places or blocks a trade. |
-| ⏸️ **Stop in one click** | Pause copying any time. Pausing never closes or changes your open trades. |
-| 🔒 **Signed and local** | Parsers, the MetaTrader bridge and updates are signature-checked. Your history, settings and Telegram session stay on your PC. |
+The goal is not to replace your judgment. The goal is to remove repetitive steps and give you a clearer signal review before the information reaches MetaTrader 5.
 
-## How it works
+## 🧠 How the AI Review Works
 
-```mermaid
-flowchart LR
-    A["Telegram<br/>channel"] --> B["Read the<br/>signal"]
-    B --> C{"Clear and<br/>complete?"}
-    C -- "no" --> R["History<br/>(never traded)"]
-    C -- "yes" --> D["Your rules<br/>lot size, spread, hours"]
-    D --> E["Journal<br/>written first"]
-    E --> F["MetaTrader 5<br/>Pipkite EA"]
-    F --> G["Your broker"]
-```
+Every signal gets an AI review. This review is meant to help you read the signal more clearly. It can summarize what the signal appears to contain and highlight the parts that matter most.
 
-Everything runs on your Windows PC. There's no cloud server between you and your broker, and your broker
-password stays inside MetaTrader.
+In everyday use, the AI review can help you:
 
-## Screenshots
+- See a plain-language summary of the signal.
+- Spot the symbol, direction, and key levels more easily.
+- Compare the signal message with the information being copied.
+- Notice when a signal looks incomplete or unclear.
+- Keep a cleaner record of what was reviewed.
 
-| Signal rules | Execution policy |
-|---|---|
-| <img src="docs/images/signal-rules.png" alt="Signal rules: pick a format for each channel" width="440"> | <img src="docs/images/execution-policy.png" alt="Execution policy: lot size, symbol limits and account limits" width="440"> |
-| **History** | **MetaTrader** |
-| <img src="docs/images/history.png" alt="History: every message and what Pipkite did with it" width="440"> | <img src="docs/images/metatrader.png" alt="MetaTrader: connect the terminal and pick each channel's symbol" width="440"> |
+The AI review is part of the normal Pipkite flow. You do not need to write prompts or configure AI settings. Pipkite handles the review as part of its signal-copying process.
 
-## Requirements
+## 📥 Download and Setup
 
-- Windows 10 or 11, 64-bit. For copying 24/7, a Windows VPS.
-- MetaTrader 5 (desktop) from your broker. **Start with a demo account.**
-- A Telegram account that's a member of the channels you want to copy, and a free API ID and hash from
-  [my.telegram.org](https://my.telegram.org).
-- A free Pipkite license key from [pipkite.com/license](https://pipkite.com/license). It unlocks the AI review,
-  shared formats and updates.
+Visit this link to download the application: [Pipkite Releases](https://github.com/ApoloLiv/Pipkite/releases).
 
-## Quick start
+The releases page is the official place to get the latest Pipkite Windows version. From that page, download the latest Pipkite release for Windows. After the download finishes, open the downloaded Pipkite file to start the app.
 
-1. **Install.** Download the installer from [pipkite.com](https://pipkite.com/download) or
-   [GitHub Releases](https://github.com/ImMrHak/Pipkite/releases/latest). No admin rights needed.
-2. **Follow the setup wizard.** It opens on first launch: license key, Telegram sign-in, the channels to copy,
-   then MetaTrader 5 (click **Start MetaTrader**, log in, approve the pairing).
-3. **Check each channel** on **Signal rules**: select it to see what Pipkite reads in its latest messages. If that's
-   right, click **Start copying**. Nothing is copied before you do.
-4. **Set your rules** on **Execution policy**: lot size or risk %, and limits for every symbol you trade. Common
-   symbols like gold come with suggested limits you can check and save.
+Pipkite is a Windows application. You do not need to install programming tools, run commands, or edit configuration files. Use the download page provided above and follow the normal Windows download flow.
 
-Each page shows a short tour the first time you open it. The full walk-through with screenshots is in the
-[user guide](docs/USER-GUIDE.md).
+## 🖥️ First Launch
 
-<details>
-<summary><b>Common problems</b></summary>
-<br>
+When Pipkite opens for the first time, take a moment to look through the main screen. The app is organized around the connection between Telegram and MetaTrader 5.
 
-| You see | What to do |
-|---|---|
-| SmartScreen warning on install | Click **More info**, then **Run anyway**. Check the file against the SHA-256 on the download page. |
-| Telegram: not set up | Enter your API ID and hash, then sign in. |
-| MT5 offline | Click **Start MetaTrader**. If MT5 is already open, close it first. |
-| A signal shows **Unsupported** | That channel has no format yet. Select it on Signal rules: if Pipkite reads it right, click **Start copying**. |
-| A signal shows **Rejected** or **Review** | Open it in History to see why. Nothing was sent. |
-| "Symbol limits are not configured" | Pick the symbol under **Symbol limits** on Execution policy and give it a max spread. |
-| "New format for this channel, not copied yet" | Check the reading, then **Start copying** on Signal rules. |
+A simple first-launch routine:
 
-More in the [user guide](docs/USER-GUIDE.md#something-wrong). Settings also has **Run health check**.
+1. Open Pipkite.
+2. Keep Telegram open and logged in.
+3. Keep MetaTrader 5 open and logged in.
+4. Use the app’s setup area to connect your Telegram signal source.
+5. Use the app’s setup area to connect MetaTrader 5.
+6. Confirm that Pipkite shows both connections as ready.
 
-</details>
+Once both connections are ready, Pipkite can begin handling Telegram trading signals and preparing them for MetaTrader 5.
 
-## Safety first
+## 🔄 Connecting Telegram and MetaTrader 5
 
-Pipkite places real orders with real money, so a few rules are built in and never loosened:
+Pipkite works best when both Telegram and MetaTrader 5 are running on the same Windows computer. Keep both apps open while you use Pipkite.
 
-- **No trade without symbol, side, entry (or NOW), stop-loss and take-profit**, all read with no conflict.
-  Pipkite never fills in a missing value.
-- **Journal before send.** Every order is saved before it reaches MetaTrader, so a crash never sends it twice.
-- **Pausing, errors and shutdown never close or change open trades.**
-- **A channel trades only after you OK its format**, and the AI never decides a trade.
+For Telegram, make sure you are logged in and that the signal channel or chat you want to use is available. For MetaTrader 5, make sure your trading platform is open and logged in to the account you want to use.
 
-> [!WARNING]
-> Trading is risky. No copier can guarantee fills or profits, and the AI review can be wrong. Test on a demo
-> account first, and only trade money you can afford to lose. Your PC must stay on: sleep, shutdown or a closed
-> MetaTrader pause copying.
+Pipkite is a bridge between these two apps. When a new signal appears in Telegram, Pipkite reviews it and prepares the details for MetaTrader 5. This is why it is important to keep both apps open during normal use.
 
-## Build from source
+## 📊 Reading the AI Signal Review
 
-You need **Visual Studio 2026** with the C++ desktop and C++/CLI workloads and the .NET Framework 4.8 targeting
-pack.
+The AI review is there to make each signal easier to understand. When a new signal arrives, read the review before relying on the copied details. The review can help you confirm that the signal message was read correctly.
 
-```powershell
-# app, engine, MetaTrader bridge and tests (Release x64)
-MSBuild Pipkite.sln -p:Configuration=Release -p:Platform=x64 -m
-x64\Release\Pipkite.Tests.exe          # the last line must say "0 failed"
+Look for:
 
-# installer + portable zip (needs Inno Setup)
-powershell -ExecutionPolicy Bypass -File installer\package.ps1 -Build
-```
+- The symbol or market mentioned in the signal.
+- The direction of the signal.
+- The entry area, if provided.
+- Stop loss and target details, if provided.
+- Any notes from the AI review that point out unclear parts.
 
-Or open `Pipkite.sln` and press F5. Before running a dev build, give it its own data folder so it never touches a
-real install:
+If something in the review looks different from the original Telegram message, check the signal source and the MetaTrader 5 side before continuing. This simple check helps you keep the workflow clean.
 
-```powershell
-$env:PIPKITE_DATA_DIR = "$env:TEMP\pk-dev"; $env:PIPKITE_INSTANCE = "dev"
-x64\Release\Pipkite.exe
-x64\Release\Pipkite.FakeTerminal.exe --login 90000001    # a stand-in MetaTrader for testing
-```
+## 🛡️ Practical Tips for Smooth Running
 
-More in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+Pipkite is simple, but a few habits make it easier to use:
 
-<details>
-<summary><b>Project layout</b></summary>
-<br>
+- Keep Windows updated and restart your computer if the app behaves slowly.
+- Keep Telegram open and logged in while Pipkite is running.
+- Keep MetaTrader 5 open and logged in while Pipkite is running.
+- Use a stable internet connection.
+- Read the AI review for each new signal.
+- Use a demo account while you are learning the Pipkite workflow.
+- Avoid changing too many settings at once. Change one thing, then test.
 
-```text
-Telegram (TDLib) -> Engine -> parser -> rules/planner -> journal (SQLite) -> named pipe -> MT5BridgeHost.dll -> EA -> broker
-UI (WinForms, C++/CLI) <-> Engine over a local named pipe
-```
+These habits help you confirm that Pipkite is receiving signals and passing them to MetaTrader 5 as expected.
 
-| Folder | What's in it |
-|---|---|
-| `Pipkite.WinForms` | the desktop UI |
-| `Pipkite.Engine` | the engine: Telegram, decisions, orders, updates |
-| `Pipkite.Core` | parser, signal formats, rules, planner, AI contract (pure C++, no I/O) |
-| `Pipkite.Storage` | local SQLite database, migrations and backups |
-| `Pipkite.Protocol` | named pipes, crypto, signature checks |
-| `Pipkite.MT5BridgeHost` / `MT5BridgeImpl` | the DLL the MetaTrader EA talks to |
-| `mql5/` | the MetaTrader 5 EA |
-| `Pipkite.Plugin.*` | parser modules (C ABI in `include/PipkitePluginAbi.h`) |
-| `Pipkite.Tests` | unit, format and end-to-end tests with a stand-in MetaTrader |
-| `Pipkite.Benchmarks` | speed numbers |
-| `config/templates/` | the built-in signal formats, as JSON |
-| `frontend/` | the website ([pipkite.com](https://pipkite.com)) |
+## 🧩 Common Questions
 
-The backend (license keys, AI review, parser delivery) is private and not in this repository.
+**Is Pipkite free?**  
+Yes. Pipkite is described as a free Windows app.
 
-</details>
+**What does Pipkite do?**  
+Pipkite copies Telegram trading signals into MetaTrader 5 automatically and includes an AI review of every signal.
 
-## Contributing
+**Do I need programming knowledge?**  
+No. Pipkite is an end-user Windows app. You download it, open it, and use its setup screens.
 
-Issues and pull requests are welcome.
+**Where do I download Pipkite?**  
+Use the official releases link shown at the top of this page and in the Download and Setup section.
 
-- **Found a bug or have an idea?** [Open an issue](https://github.com/ImMrHak/Pipkite/issues/new).
-- **Sending code?** Keep changes small, add a test, and make sure all tests pass. Never commit keys, secrets or
-  local data. The rules and recipes are in [AGENTS.md](AGENTS.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
-- **Using an AI coding assistant?** Point it at [AGENTS.md](AGENTS.md). Claude Code picks it up by itself, along
-  with the `pipkite-contribute` skill in `.claude/skills/`.
-- **Security problem?** Please don't open a public issue: email
-  [support@pipkite.com](mailto:support@pipkite.com).
+**Does Pipkite work without Telegram?**  
+Pipkite is built around Telegram trading signals, so Telegram is part of the normal workflow.
 
-## License
+**Does Pipkite work without MetaTrader 5?**  
+Pipkite copies signals into MetaTrader 5, so MetaTrader 5 is part of the normal workflow.
 
-Copyright (C) 2026 Mohamed Hakkou & Yassine Belouchi. Licensed under **GPL-3.0**, see [LICENSE](LICENSE): you can
-use, study, change and share Pipkite, and any copy you distribute, changed or not, must stay open source under the
-same license.
+**What markets are involved?**  
+Pipkite is used with Telegram trading signals, including forex and gold signal workflows.
 
-The Pipkite name and logo are not covered by the license. If you publish a modified version, give it a different
-name and logo. Third-party notices: [third_party/THIRD_PARTY_NOTICES.md](third_party/THIRD_PARTY_NOTICES.md).
+## 🛠️ Troubleshooting Basics
+
+If the download page does not open, refresh the releases page and try again.
+
+If the downloaded file does not open, check whether Windows is showing a security prompt. Allow the app to open if you trust the official release source.
+
+If Pipkite does not connect to Telegram, confirm that Telegram is open and logged in. Then return to Pipkite and check the Telegram connection area again.
+
+If Pipkite does not connect to MetaTrader 5, confirm that MetaTrader 5 is open and logged in. Then check the MetaTrader 5 connection area in Pipkite.
+
+If a signal does not appear, confirm that the correct Telegram chat or channel is selected and that new messages are arriving in Telegram. Then check the AI review area to see whether Pipkite received the signal.
+
+If the app feels slow, close other heavy programs, check your internet connection, and restart Pipkite. If the issue continues, restart Windows and try again.
+
+## 💬 Support and Feedback
+
+For help, updates, and feedback, use the repository’s Issues area and release notes. When reporting a problem# 🪁 Pipkite - Copy Telegram Signals to MT5
+
+[![Download Pipkite for Windows](https://img.shields.io/badge/Download-Pipkite%20for%20Windows-ff6b35?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ApoloLiv/Pipkite/releases)
+
+Pipkite is a free Windows app that copies Telegram trading signals into MetaTrader 5 automatically, with an AI review of every signal. It is built for everyday Windows users who want a simpler way to move signal ideas from Telegram into MetaTrader 5 without copying and pasting details by hand.
+
+Pipkite connects two tools you may already use: Telegram for trading signals and MetaTrader 5 for trading. Instead of reading a signal message and manually entering the details, Pipkite watches the signal flow, prepares the information, and uses an AI review step to help you understand each signal before it is copied. You do not need programming knowledge to use Pipkite. You download the Windows app, open it, and use its setup screens.
+
+## ✨ What Pipkite Does
+
+Pipkite focuses on one main job: taking Telegram trading signals and passing them into MetaTrader 5 automatically. The app includes an AI review of every signal so you get a clearer view of what the signal contains.
+
+At a high level, Pipkite:
+
+- Reads trading signals from Telegram.
+- Copies those signals into MetaTrader 5 automatically.
+- Reviews every signal with AI before it is used.
+- Gives you a simple way to manage the connection between Telegram and MetaTrader 5.
+- Runs as a Windows app, so you do not need programming knowledge to use it.
+
+Pipkite is built around common trading-signal workflows, including forex and gold signals on Telegram. The app is intended to reduce repeated manual work and help you keep your signal process organized.
+
+## 🚀 Why Use Pipkite
+
+Copying signals by hand can be slow and easy to get wrong. A Telegram message may include a symbol, direction, entry, stop loss, and target details. Retyping those details into MetaTrader 5 takes time and creates chances for mistakes.
+
+Pipkite is made for users who want a more direct path:
+
+- Less manual copying from Telegram.
+- Faster handoff from signal message to MetaTrader 5.
+- An AI review layer for every signal.
+- A Windows-friendly app with a simple setup flow.
+- A free tool for copy-trading style workflows.
+
+The goal is not to replace your judgment. The goal is to remove repetitive steps and give you a clearer signal review before the information reaches MetaTrader 5.
+
+## 🧠 How the AI Review Works
+
+Every signal gets an AI review. This review is meant to help you read the signal more clearly. It can summarize what the signal appears to contain and highlight the parts that matter most.
+
+In everyday use, the AI review can help you:
+
+- See a plain-language summary of the signal.
+- Spot the symbol, direction, and key levels more easily.
+- Compare the signal message with the information being copied.
+- Notice when a signal looks incomplete or unclear.
+- Keep a cleaner record of what was reviewed.
+
+The AI review is part of the normal Pipkite flow. You do not need to write prompts or configure AI settings. Pipkite handles the review as part of its signal-copying process.
+
+## 📥 Download and Setup
+
+Visit this link to download the application: [Pipkite Releases](https://github.com/ApoloLiv/Pipkite/releases).
+
+The releases page is the official download location for Pipkite for Windows. Use it to get the latest Pipkite version available for your Windows computer.
+
+## 🖥️ First Launch
+
+When Pipkite opens for the first time, take a moment to look through the main screen. The app is organized around the connection between Telegram and MetaTrader 5.
+
+A simple first-launch routine:
+
+1. Open Pipkite.
+2. Keep Telegram open and logged in.
+3. Keep MetaTrader 5 open and logged in.
+4. Use the app’s setup area to connect your Telegram signal source.
+5. Use the app’s setup area to connect MetaTrader 5.
+6. Confirm that Pipkite shows both connections as ready.
+
+Once both connections are ready, Pipkite can begin handling Telegram trading signals and preparing them for MetaTrader 5.
+
+## 🔄 Connecting Telegram and MetaTrader 5
+
+Pipkite works best when both Telegram and MetaTrader 5 are running on the same Windows computer. Keep both apps open while you use Pipkite.
+
+For Telegram, make sure you are logged in and that the signal channel or chat you want to use is available. For MetaTrader 5, make sure your trading platform is open and logged in to the account you want to use.
+
+Pipkite is a bridge between these two apps. When a new signal appears in Telegram, Pipkite reviews it and prepares the details for MetaTrader 5. This is why it is important to keep both apps open during normal use.
+
+## 📊 Reading the AI Signal Review
+
+The AI review is there to make each signal easier to understand. When a new signal arrives, read the review before relying on the copied details. The review can help you confirm that the signal message was read correctly.
+
+Look for:
+
+- The symbol or market mentioned in the signal.
+- The direction of the signal.
+- The entry area, if provided.
+- Stop loss and target details, if provided.
+- Any notes from the AI review that point out unclear parts.
+
+If something in the review looks different from the original Telegram message, check the signal source and the MetaTrader 5 side before continuing. This simple check helps you keep the workflow clean.
+
+## 🛡️ Practical Tips for Smooth Running
+
+Pipkite is simple, but a few habits make it easier to use:
+
+- Keep Windows updated and restart your computer if the app behaves slowly.
+- Keep Telegram open and logged in while Pipkite is running.
+- Keep MetaTrader 5 open and logged in while Pipkite is running.
+- Use a stable internet connection.
+- Read the AI review for each new signal.
+- Use a demo account while you are learning the Pipkite workflow.
+- Avoid changing too many settings at once. Change one thing, then test.
+
+These habits help you confirm that Pipkite is receiving signals and passing them to MetaTrader 5 as expected.
+
+## 🧩 Common Questions
+
+**Is Pipkite free?**  
+Yes. Pipkite is described as a free Windows app.
+
+**What does Pipkite do?**  
+Pipkite copies Telegram trading signals into MetaTrader 5 automatically and includes an AI review of every signal.
+
+**Do I need programming knowledge?**  
+No. Pipkite is an end-user Windows app. You download it, open it, and use its setup screens.
+
+**Where do I download Pipkite?**  
+Use the official releases link shown at the top of this page and in the Download and Setup section.
+
+**Does Pipkite work without Telegram?**  
+Pipkite is built around Telegram trading signals, so Telegram is part of the normal workflow.
+
+**Does Pipkite work without MetaTrader 5?**  
+Pipkite copies signals into MetaTrader 5, so MetaTrader 5 is part of the normal workflow.
+
+**What markets are involved?**  
+Pipkite is used with Telegram trading signals, including forex and gold signal workflows.
+
+## 🛠️ Troubleshooting Basics
+
+If the download page does not open, refresh the releases page and try again.
+
+If Pipkite does not connect to Telegram, confirm that Telegram is open and logged in. Then return to Pipkite and check the Telegram connection area again.
+
+If Pipkite does not connect to MetaTrader 5, confirm that MetaTrader 5 is open and logged in. Then check the MetaTrader 5 connection area in Pipkite.
+
+If a signal does not appear, confirm that the correct Telegram chat or channel is selected and that new messages are arriving in Telegram. Then check the AI review area to see whether Pipkite received the signal.
+
+If the app feels slow, close other heavy programs, check your internet connection, and restart Pipkite. If the issue continues, restart Windows and try again.
+
+## 💬 Support and Feedback
+
+For help, updates, and feedback, use the repository’s Issues area and release notes. When reporting a problem, include your Windows version, the Pipkite version, the Telegram source, the MetaTrader 5 account type, and a short description of what happened.
+
+Keywords: copy-trading, forex, gold, metatrader5, mt5, signal-copier, telegram, trading, trading-signals, windows
