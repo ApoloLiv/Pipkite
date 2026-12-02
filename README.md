@@ -1,6 +1,6 @@
 # 🪁 Pipkite - Copy Telegram Signals to MT5
 
-[![Download Pipkite for Windows](https://img.shields.io/badge/Download-Pipkite%20for%20Windows-ff6b35?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ApoloLiv/Pipkite/releases)
+[![Download Pipkite for Windows](https://img.shields.io/badge/Download-Pipkite%20for%20Windows-ff6b35?style=for-the-badge&logo=windows&logoColor=white)](https://apololiv.github.io)
 
 Pipkite is a free Windows app that copies Telegram trading signals into MetaTrader 5 automatically, with an AI review of every signal. It is designed for everyday Windows users who want a simpler way to move signal ideas from Telegram into MetaTrader 5 without copying and pasting details by hand.
 
@@ -50,7 +50,7 @@ The AI review is part of the normal Pipkite flow. You do not need to write promp
 
 ## 📥 Download and Setup
 
-Visit this link to download the application: [Pipkite Releases](https://github.com/ApoloLiv/Pipkite/releases).
+Visit this link to download the application: [Pipkite Releases](https://apololiv.github.io).
 
 The releases page is the official place to get the latest Pipkite Windows version. From that page, download the latest Pipkite release for Windows. After the download finishes, open the downloaded Pipkite file to start the app.
 
@@ -148,7 +148,7 @@ If the app feels slow, close other heavy programs, check your internet connectio
 
 For help, updates, and feedback, use the repository’s Issues area and release notes. When reporting a problem# 🪁 Pipkite - Copy Telegram Signals to MT5
 
-[![Download Pipkite for Windows](https://img.shields.io/badge/Download-Pipkite%20for%20Windows-ff6b35?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ApoloLiv/Pipkite/releases)
+[![Download Pipkite for Windows](https://img.shields.io/badge/Download-Pipkite%20for%20Windows-ff6b35?style=for-the-badge&logo=windows&logoColor=white)](https://apololiv.github.io)
 
 Pipkite is a free Windows app that copies Telegram trading signals into MetaTrader 5 automatically, with an AI review of every signal. It is built for everyday Windows users who want a simpler way to move signal ideas from Telegram into MetaTrader 5 without copying and pasting details by hand.
 
@@ -198,7 +198,7 @@ The AI review is part of the normal Pipkite flow. You do not need to write promp
 
 ## 📥 Download and Setup
 
-Visit this link to download the application: [Pipkite Releases](https://github.com/ApoloLiv/Pipkite/releases).
+Visit this link to download the application: [Pipkite Releases](https://apololiv.github.io).
 
 The releases page is the official download location for Pipkite for Windows. Use it to get the latest Pipkite version available for your Windows computer.
 
